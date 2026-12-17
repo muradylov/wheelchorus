@@ -91,7 +91,8 @@ with Python 3.10+ and pip on `PATH`:
 
 Pin the action to a reviewed commit for releases. It installs its own pinned
 `packaging` dependency in a temporary directory, checks local wheels and
-writes a report to the job summary. It does not publish anything or need a
+writes a report to the job summary. Differences or input errors fail the
+step. It does not publish anything or need a
 write token. Like JSON reports, summaries may include dependency URLs; review
 what your builds put in metadata before sharing reports.
 

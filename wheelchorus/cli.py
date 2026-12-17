@@ -44,7 +44,11 @@ def main(argv: list[str] | None = None) -> int:
         output = render_json(report)
     else:
         output = render_report(report, args.format)
-    print(output)
+    try:
+        print(output)
+    except UnicodeEncodeError:
+        # A redirected Windows console may not represent every URL in a report.
+        print(output.encode("ascii", "backslashreplace").decode("ascii"))
     return 0 if report.consistent else 1
 
 

@@ -106,7 +106,7 @@ def _format_requirement(requirement: Requirement, *, include_marker: bool) -> st
     else:
         text += str(requirement.specifier)
     if include_marker and requirement.marker is not None:
-        text += "; " + str(requirement.marker)
+        text += (" ; " if requirement.url else "; ") + str(requirement.marker)
     return text
 
 

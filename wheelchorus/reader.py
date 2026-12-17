@@ -269,7 +269,7 @@ def _canonical_requirement(filename: str, requirement_text: str) -> str:
     else:
         canonical += str(requirement.specifier)
     if requirement.marker is not None:
-        canonical += "; " + str(requirement.marker)
+        canonical += (" ; " if requirement.url else "; ") + str(requirement.marker)
     return canonical
 
 

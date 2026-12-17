@@ -29,6 +29,8 @@ def _get(url: str, limit: int, accept: str) -> bytes:
             if response.status != 200:
                 raise CheckError(f"Unexpected HTTP status {response.status}")
             data = response.read(limit + 1)
+    except CheckError:
+        raise
     except (OSError, HTTPException, ValueError) as exc:
         raise CheckError(f"Could not read {url}: {exc}") from exc
     if len(data) > limit:
