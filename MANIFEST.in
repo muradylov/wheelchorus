@@ -1,0 +1,4 @@
+include CONTRIBUTING.md
+include examples/make_demo.py
+include docs/field-notes.md
+include tests/*.py

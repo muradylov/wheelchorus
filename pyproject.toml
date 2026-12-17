@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheelchorus"
+version = "0.1.0"
+description = "Compare resolver metadata across the wheels of one Python release"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "WheelChorus contributors" },
+]
+dependencies = [
+    "packaging>=25.0",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.scripts]
+wheelchorus = "wheelchorus.cli:main"
+
+[tool.setuptools]
+packages = ["wheelchorus"]
+include-package-data = false

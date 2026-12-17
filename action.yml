@@ -1,0 +1,38 @@
+name: WheelChorus
+description: Compare dependency metadata across the wheels of one Python release.
+inputs:
+  path:
+    description: Directory containing at least two wheels, relative to the workspace.
+    required: false
+    default: dist
+runs:
+  using: composite
+  steps:
+    - name: Compare wheel metadata
+      shell: python
+      env:
+        WHEELHOUSE: ${{ inputs.path }}
+      run: |
+        import os
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        action = Path(os.environ["GITHUB_ACTION_PATH"])
+        wheels = Path(os.environ["GITHUB_WORKSPACE"]) / os.environ["WHEELHOUSE"]
+        with tempfile.TemporaryDirectory() as deps:
+            subprocess.run(
+                [sys.executable, "-I", "-m", "pip", "install", "--disable-pip-version-check",
+                 "--only-binary=:all:", "--no-deps", "--require-hashes", "--target", deps,
+                 "-r", str(action / "action-requirements.txt")],
+                check=True, cwd=action,
+            )
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                result = subprocess.run(
+                    [sys.executable, "-S", "-X", "utf8", "-m", "wheelchorus",
+                     "--format", "markdown", str(wheels)],
+                    cwd=action, env={**os.environ, "PYTHONPATH": deps}, stdout=summary,
+                )
+        print(f"WheelChorus exited {result.returncode}. See the job summary or error log.")
+        sys.exit(result.returncode)

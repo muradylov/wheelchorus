@@ -1,0 +1,33 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging outputs
+build/
+dist/
+demo-broken/
+demo-fixed/
+*.whl
+*.egg-info/
+.eggs/
+
+# Local virtual environments and tools
+.venv/
+venv/
+env/
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets must never be committed
+.env
+.env.*
